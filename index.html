@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X.teenVerse Class HD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;overflow:hidden;background:black;color:white;}
+body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at bottom,#0d1b2a,#000);z-index:-2;}
+canvas#stars{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;}
+.welcome{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;text-align:center;animation:fadeIn 2s ease-in forwards;}
+.welcome h1{font-size:2rem;letter-spacing:2px;animation:slideDown 2s ease forwards;text-shadow:0 0 15px #fff,0 0 30px #7209b7;}
+.welcome button{margin-top:20px;padding:10px 25px;border:none;border-radius:20px;background:#3a0ca3;color:white;font-size:1rem;cursor:pointer;transition:0.3s;box-shadow:0 0 10px #7209b7;}
+.welcome button:hover{background:#7209b7;box-shadow:0 0 25px #4361ee;}
+.loading{display:none;justify-content:center;align-items:center;height:100vh;flex-direction:column;}
+.bar{width:80%;height:12px;background:#222;border-radius:10px;overflow:hidden;margin-top:20px;}
+.bar-fill{width:0;height:100%;background:linear-gradient(90deg,#4361ee,#7209b7);animation:load 3s forwards;}
+.main{display:none;padding:20px;text-align:center;}
+.section{margin-bottom:60px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;}
+.card{background:rgba(255,255,255,0.1);border-radius:15px;padding:15px;backdrop-filter:blur(5px);animation:fadeUp 1s ease forwards;position:relative;transition:transform 0.2s ease-out, background 0.5s;overflow:hidden;cursor:pointer;}
+.card img{width:100%;border-radius:10px;display:block;}
+.card p{margin-top:5px;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;justify-content:center;align-items:center;z-index:2000;}
+.modal img{max-width:90%;max-height:90%;border-radius:15px;animation:zoomIn 0.5s ease forwards;}
+.closeModal{position:absolute;top:20px;right:20px;font-size:2rem;color:white;cursor:pointer;}
+.shimmer{animation:shimmer 3s infinite;}
+@keyframes shimmer{0%{opacity:0.5;}50%{opacity:1;}100%{opacity:0.5;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideDown{from{transform:translateY(-50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes fadeUp{from{transform:translateY(40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes load{from{width:0;}to{width:100%;}}
+@keyframes zoomIn{from{transform:scale(0.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+.musicControl{position:fixed;bottom:20px;right:20px;background:rgba(58,12,163,0.8);color:white;padding:10px 15px;border-radius:25px;cursor:pointer;box-shadow:0 0 15px #7209b7;z-index:1001;font-size:1rem;transition:0.3s;}
+.musicControl:hover{background:#7209b7;box-shadow:0 0 25px #4361ee;}
+.spotifyWrapper { max-width:600px; margin:0 auto; border-radius:15px; overflow:hidden; box-shadow:0 0 15px #7209b7;}
+.spotifyLink {text-align:center; margin-top:10px;}
+.spotifyLink a {color:#4361ee; text-decoration:none; font-weight:bold;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<audio id="popSound"><source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg"></audio>
+<div class="musicControl" id="musicControl">🔊 Play</div>
+
+<canvas id="stars"></canvas>
+
+<div class="welcome" id="welcome">
+  <h1>Welcome the Class<br>X.teenVerse 🌟</h1>
+  <button onclick="startLoading()">Enter 🚀</button>
+</div>
+
+<div class="loading" id="loading">
+  <h2>Loading... 🌌</h2>
+  <div class="bar"><div class="bar-fill"></div></div>
+</div>
+
+<div class="main" id="main">
+
+  <div class="section">
+    <h2>📌 Struktur Kelas</h2>
+    <div class="cards">
+      <div class="card shimmer">
+        <img src="https://i.postimg.cc/25h9dSj0/IMG-20250819-WA0255.jpg" alt="Struktur Kelas">
+        <p>Struktur Kelas</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📅 Jadwal Pelajaran</h2>
+    <div class="cards">
+      <div class="card shimmer">
+        <img src="https://i.postimg.cc/YCJymW74/IMG-20250819-WA0251-1.jpg" alt="Jadwal Pelajaran">
+        <p>Jadwal Pelajaran</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📝 Jadwal Piket</h2>
+    <div class="cards">
+      <div class="card shimmer">
+        <img src="https://i.postimg.cc/vZ1NBvJF/IMG-20250813-WA0145.jpg" alt="Jadwal Piket">
+        <p>Jadwal Piket</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="playlist">
+    <h2>🎶 Playlist Kelas</h2>
+    <div class="spotifyWrapper">
+      <iframe src="https://open.spotify.com/embed/playlist/6x7PeYNX3lkCIwiL0ZxzPj?utm_source=oembed" 
+        width="100%" height="380" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+    </div>
+    <div class="spotifyLink">
+      <a href="https://open.spotify.com/playlist/6x7PeYNX3lkCIwiL0ZxzPj?si=g0k60QgVTDGsx5FvcuFG7A" target="_blank">Buka Playlist di Spotify 🎵</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>📷 Instagram Kelas</h2>
+    <div class="cards">
+      <div class="card shimmer floatingEmoji">
+        <p>@igkelas</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal" id="modal">
+  <span class="closeModal" id="closeModal">&times;</span>
+  <img id="modalImg" src="">
+</div>
+
+<script>
+// Emoji list
+const emojisList=['🪅','🔮','🧿','✨','🌟','🚀'];
+
+// Canvas stars + floating emoji
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+
+const stars=Array.from({length:160},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,dx:(Math.random()-0.5)*0.6,dy:(Math.random()-0.5)*0.6}));
+const floatingEmojisArr=Array.from({length:25},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,emoji:emojisList[Math.floor(Math.random()*emojisList.length)],size:25+Math.random()*20,dx:(Math.random()-0.5)*0.8,dy:(Math.random()-0.5)*0.8,angle:Math.random()*360,dAngle:(Math.random()-0.5)*0.03,color:`hsl(${Math.random()*360},70%,70%)`}));
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{ctx.fillStyle="white";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();s.x+=s.dx;s.y+=s.dy;if(s.x<0||s.x>canvas.width)s.dx*=-1;if(s.y<0||s.y>canvas.height)s.dy*=-1;});
+  floatingEmojisArr.forEach(o=>{ctx.save();ctx.translate(o.x+o.size/2,o.y+o.size/2);ctx.rotate(o.angle);ctx.font=`${o.size}px serif`;ctx.fillStyle=o.color;ctx.fillText(o.emoji,-o.size/2,o.size/2);ctx.restore();o.x+=o.dx;o.y+=o.dy;o.angle+=o.dAngle;if(o.x<0||o.x>canvas.width)o.dx*=-1;if(o.y<0||o.y>canvas.height)o.dy*=-1;});
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Loading + Enter + Music fade in
+function startLoading(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("loading").style.display="flex";
+  setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("playlist").style.display="block"; 
+    document.body.style.overflow="auto";
+    playMusicFadeIn();
+    document.getElementById('musicControl').innerText='🔊 Pause';
+  },3100);
+}
+
+// Music fade helpers
+const bgMusic=document.getElementById('bgMusic');
+function playMusicFadeIn(){bgMusic.volume=0;bgMusic.play();fadeVolume(bgMusic,0.15,5,true);}
+function fadeVolume(audio,target,step,fadeIn){let vol=audio.volume*100;const fade=setInterval(()=>{if(fadeIn?vol>=target*100:vol<=0){if(!fadeIn){audio.pause();audio.volume=0;}else{audio.volume=target;}clearInterval(fade);}else{vol+=fadeIn?step:-step;audio.volume=vol/100;}},50);}
+
+// Music Control
+document.getElementById('musicControl').addEventListener('click',()=>{if(bgMusic.paused){playMusicFadeIn();document.getElementById('musicControl').innerText='🔊 Pause';}else{fadeVolume(bgMusic,0,5,false);document.getElementById('musicControl').innerText='🔇 Play';}});
+
+// Modal zoom images
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+document.querySelectorAll('.card img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    modal.style.display='flex';
+    modalImg.src=img.src;
+  });
+});
+document.getElementById('closeModal').addEventListener('click',()=>{modal.style.display='none';});
+
+// Resize canvas
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+</script>
+
+</body>
+</html>
